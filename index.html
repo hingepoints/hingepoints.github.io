@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<meta name="color-scheme" content="dark"/><title>简报</title>
+<meta name="description" content="一部极简现代文明编年史，记录自1800年以来全球范围的人类命运拐点。"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='2' y='2' width='44' height='44' rx='10' fill='%230D0D0F'/%3E%3Cg fill='%23C5A880'%3E%3Crect x='11' y='16' width='7' height='22' rx='2.5'/%3E%3Crect x='20.5' y='10' width='7' height='28' rx='2.5'/%3E%3Crect x='30' y='22' width='7' height='16' rx='2.5'/%3E%3C/g%3E%3Cg fill='%230D0D0F'%3E%3Crect x='11' y='21' width='7' height='1.6'/%3E%3Crect x='20.5' y='15' width='7' height='1.6'/%3E%3Crect x='30' y='27' width='7' height='1.6'/%3E%3C/g%3E%3C/svg%3E"/>
+<style>
+:root{color-scheme:dark;--bg:#0D0D0F;--panel:#141418;--line:rgba(197,168,128,.16);--ink:#E2E2DC;--muted:#8C8A82;--gold:#C5A880;--hover:#171614;--serif:Georgia,"Songti SC","Noto Serif SC",serif;--mono:ui-monospace,SFMono-Regular,Menlo,monospace;--sans:-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:rgba(197,168,128,.22) #0D0D0F}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+button,input{min-height:2.25rem;font-family:inherit}
+header{position:sticky;top:0;z-index:50;background:rgba(13,13,15,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);transition:transform .25s}
+header.hide{transform:translateY(-100%)}
+.hbar{max-width:1280px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:14px;flex-wrap:nowrap}
+.brand{display:flex;align-items:center;gap:11px;font-family:var(--serif);font-size:28px;letter-spacing:.12em;white-space:nowrap;line-height:1}
+.brand small{display:block;font-size:11.5px;letter-spacing:.05em;color:var(--muted);margin-top:4px}
+.brand .total{font-family:var(--sans);font-size:13px;color:var(--muted);letter-spacing:.05em;align-self:flex-end;padding-bottom:2px}
+.badge{line-height:0}.badge svg{display:block;border:1px solid var(--line);border-radius:9px}
+.vdiv{width:1px;align-self:stretch;background:var(--line)}
+.search{flex:1;min-width:140px}.search input{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:6px;color:var(--ink);padding:9px 14px;font-size:15px;outline:none}
+.search input:focus{border-color:var(--gold)}.search input::placeholder{color:var(--muted)}
+.iconbtn{display:flex;align-items:center;gap:6px;background:none;border:none;color:var(--muted);cursor:pointer;padding:6px 2px;min-height:40px}
+.iconbtn svg{width:21px;height:21px;display:block}.iconbtn:hover,.iconbtn.on{color:var(--gold)}
+.iconbtn .curlab{font-size:13px;font-family:var(--serif);letter-spacing:.05em}
+.about{background:none;border:none;color:var(--gold);font-family:var(--serif);font-size:16px;letter-spacing:.08em;cursor:pointer;padding:6px 2px;white-space:nowrap}
+.pop{position:absolute;top:calc(100% + 6px);right:16px;background:rgba(20,20,24,.98);border:1px solid rgba(197,168,128,.35);border-radius:8px;padding:10px 14px;box-shadow:0 12px 32px rgba(0,0,0,.55);display:none;min-width:168px}
+.pop.open{display:block}
+.pop button{display:flex;width:100%;justify-content:space-between;gap:24px;background:none;border:none;color:var(--muted);font-family:var(--serif);font-size:15px;letter-spacing:.06em;padding:7px 2px;cursor:pointer;text-align:left}
+.pop button:hover{color:var(--ink)}.pop button.on{color:var(--gold)}
+.pop button .n{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.pop .sort{border-top:1px solid var(--line);margin-top:6px;padding-top:10px;color:var(--muted)}
+.msearch{display:none;padding:8px 14px 12px}.msearch.open{display:block}
+.msearch input{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:6px;color:var(--ink);padding:9px 14px;font-size:15px;outline:none}
+.layout{max-width:1280px;margin:0 auto;display:flex;align-items:flex-start;padding:0 20px 80px}
+nav.side{width:170px;flex:0 0 170px;position:sticky;top:84px;max-height:calc(100vh - 96px);overflow-y:auto;padding:18px 14px 20px 0;border-right:1px solid var(--line);scrollbar-width:none}
+nav.side::-webkit-scrollbar{display:none}
+nav.side .dec{font-family:var(--serif);font-size:15px;color:var(--gold);margin:16px 0 6px;cursor:pointer;background:none;border:none;text-align:left;padding:4px 0;width:100%;min-height:32px}
+nav.side .dec:first-child{margin-top:0}
+nav.side .yr{display:block;width:100%;text-align:left;background:none;border:none;color:var(--muted);font-family:var(--mono);font-size:13px;padding:5px 0 5px 12px;cursor:pointer;min-height:32px}
+nav.side .yr:hover,nav.side .yr.cur{color:var(--gold)}
+main{flex:1;min-width:0;padding-left:28px}
+.yearhead{font-family:var(--serif);font-size:56px;line-height:1;color:var(--gold);margin:34px 0 4px;letter-spacing:.02em;scroll-margin-top:84px}
+.yearhead .yc{font-family:var(--sans);font-size:13px;color:var(--muted);letter-spacing:.1em;margin-left:10px;vertical-align:middle}
+.timeline{position:relative;margin-left:6px;padding-left:28px;border-left:1px solid var(--gold)}
+.entry{position:relative;padding:14px 14px 14px 6px;border-radius:6px;transition:background .15s}
+.entry:hover{background:var(--hover)}
+.entry::before{content:"";position:absolute;left:-33.5px;top:22px;width:8px;height:8px;border-radius:50%;background:var(--bg);border:2px solid var(--gold)}
+.entry.tierS::before{background:var(--gold);box-shadow:0 0 8px rgba(197,168,128,.65)}
+.entry:hover::before{background:var(--gold);box-shadow:0 0 10px rgba(197,168,128,.7)}
+.meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:5px}
+.date{font-family:var(--mono);font-size:13px;color:var(--gold)}
+.tag{font-size:11px;letter-spacing:.14em;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:2px 8px}
+.ev{font-size:16px;line-height:1.7;margin:0;font-family:var(--serif)}
+.fu{font-size:14px;line-height:1.7;color:var(--muted);margin:6px 0 0;padding-left:14px}
+.empty{padding:60px 20px;text-align:center;color:var(--muted);line-height:1.8}
+footer{border-top:1px solid var(--line);padding:26px 20px 38px;text-align:center;color:var(--muted);font-size:12px;letter-spacing:.18em;max-width:1280px;margin:0 auto}
+footer svg{opacity:.55;vertical-align:-4px;margin-right:8px}
+#topBtn{background:none;border:none;color:var(--muted);font-size:12px;letter-spacing:.1em;cursor:pointer;margin-left:16px;opacity:.75}
+#topBtn:hover{color:var(--gold)}
+.mask{position:fixed;inset:0;z-index:90;background:rgba(5,5,7,.62);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center}
+.mask.open{display:flex}
+.aboutbox{position:relative;background:rgba(20,20,24,.98);border:1px solid rgba(197,168,128,.35);border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.55);padding:30px 36px 28px;max-width:min(420px,86vw);text-align:center}
+.aboutbox h2{font-family:var(--serif);font-weight:400;font-size:20px;letter-spacing:.14em;margin:0 0 14px;color:var(--ink)}
+.aboutbox p{margin:0;font-size:14px;line-height:1.9;color:var(--muted)}
+.aboutbox .x{position:absolute;top:6px;right:10px;background:none;border:none;color:var(--muted);font-size:16px;cursor:pointer;min-height:0;padding:4px}
+.aboutbox .x:hover{color:var(--gold)}
+#dial{display:none}
+@media(max-width:820px){
+ nav.side{display:none}main{padding-left:0}.yearhead{font-size:44px;margin-top:24px;scroll-margin-top:64px}
+ .hbar{padding:8px 14px;gap:10px}.layout{padding:0 14px 60px}
+ .brand{font-size:22px}.brand small{display:none}.badge svg{width:30px;height:30px}
+ .vdiv,.search,.about{display:none}
+ .hicons{display:flex;gap:2px;margin-left:auto}
+ #dial{display:block;position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:40;width:92px;height:340px;opacity:0;pointer-events:none;transition:opacity .45s;touch-action:none}
+ #dial.show{opacity:1;pointer-events:auto}
+}
+@media(min-width:821px){.hicons{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header id="hdr"><div class="hbar">
+<div class="brand"><span class="badge" aria-hidden="true"><svg width="38" height="38" viewBox="0 0 48 48"><rect x="2" y="2" width="44" height="44" rx="10" fill="#0D0D0F"/><g fill="#C5A880"><rect x="11" y="16" width="7" height="22" rx="2.5"/><rect x="20.5" y="10" width="7" height="28" rx="2.5"/><rect x="30" y="22" width="7" height="16" rx="2.5"/></g><g fill="#0D0D0F"><rect x="11" y="21" width="7" height="1.6"/><rect x="20.5" y="15" width="7" height="1.6"/><rect x="30" y="27" width="7" height="1.6"/></g></svg></span><span>简报<small>1800—至今 重大事件编年史</small></span><span class="total" id="total"></span></div>
+<div class="vdiv" aria-hidden="true"></div>
+<div class="search"><input id="q" type="search" placeholder="搜索事件、地区、后续…" aria-label="搜索"/></div>
+<div class="hicons">
+<button class="iconbtn" id="searchBtn" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+</div>
+<button class="iconbtn" id="filterBtn" title="分类" aria-label="分类"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg><span class="curlab" id="curlab"></span></button>
+<button class="about" id="aboutBtn">关于</button>
+</div>
+<div class="msearch" id="msearch"><input id="q2" type="search" placeholder="搜索事件、地区、后续…" aria-label="搜索"/></div>
+<div class="pop" id="pop" role="menu" aria-label="分类"></div>
+</header>
+<div class="layout"><nav class="side" id="sidenav" aria-label="年份导航"></nav><main id="main"><div class="empty">载入中…</div></main></div>
+<footer><svg width="16" height="16" viewBox="0 0 48 48" aria-hidden="true"><g fill="#C5A880"><rect x="11" y="16" width="7" height="22" rx="2.5"/><rect x="20.5" y="10" width="7" height="28" rx="2.5"/><rect x="30" y="22" width="7" height="16" rx="2.5"/></g></svg>1800 — 今<button id="topBtn">回到顶部 ↑</button></footer>
+<div class="mask" id="aboutMask"><div class="aboutbox"><button class="x" id="aboutX" aria-label="关闭">×</button><h2>简报 · 1800—至今</h2><p>一部极简现代文明编年史，记录自1800年以来全球范围的人类命运拐点。</p></div></div>
+<svg id="dial" viewBox="0 0 92 340" aria-label="年份表盘"></svg>
+<script>
+let DATA=[],cat='全部',q='',desc=true,curYear=null;
+const CATS=['全部','政治','经济','科技','社会','群众'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function tag(x){if(!q&&cat!=='全部'){if(cat==='群众'&&x.cat==='群众')return [x.region,x.sub].filter(Boolean).join(' · ');if(x.cat===cat)return ''}return x.cat==='群众'?('群众'+(x.region?' · '+x.region:'')+(x.sub?' · '+x.sub:'')):x.cat}
+function rows(){let r=DATA.filter(x=>{const inCat=q?true:(cat==='全部'?(x.cat!=='群众'||x.tier==='S'):x.cat===cat);return inCat&&(!q||(x.event+x.followup+x.region+x.cat+x.sub+x.geo).includes(q))});r.sort((a,b)=>desc?b.date.localeCompare(a.date):a.date.localeCompare(b.date));return r}
+function render(){
+ $('total').textContent=rows().length+' 条';
+ $('curlab').textContent=cat==='全部'?'':cat;
+ $('filterBtn').classList.toggle('on',cat!=='全部');
+ const r=rows();let html='',year='';
+ if(!r.length)html='<div class="empty">没有符合条件的事件。</div>';
+ for(const x of r){const y=x.date.slice(0,4);
+  if(y!==year){if(year)html+='</div>';year=y;const yc=r.filter(z=>z.date.slice(0,4)===y).length;html+=`<div class="yearhead" id="y-${y}">${y}<span class="yc">${yc} 条</span></div><div class="timeline">`}
+  html+=`<article class="entry${x.tier==='S'?' tierS':''}"><div class="meta"><span class="date">${x.date}</span>${tag(x)?`<span class="tag">${esc(tag(x))}</span>`:``}</div><p class="ev">${esc(x.event)}</p>${x.followup&&x.followup!=='—'?`<p class="fu">${esc(x.followup)}</p>`:''}</article>`}
+ if(year)html+='</div>';
+ $('main').innerHTML=html;buildNav();buildDial();spy();
+}
+function jump(y){const el=$('y-'+y);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
+function years(){return [...new Set(rows().map(x=>x.date.slice(0,4)))].sort().reverse()}
+let openDec=null;
+function buildNav(){
+ const ys=years();let h='';const curDec=curYear?Math.floor(+curYear/10)*10:2020;
+ if(openDec===null)openDec=curDec;
+ for(let d=2020;d>=1800;d-=10){const inD=ys.filter(y=>+y>=d&&+y<d+10);if(!inD.length)continue;
+  h+=`<button class="dec" data-dec="${d}">${d}s</button>`;
+  if(d===openDec)h+=inD.map(y=>`<button class="yr${y===curYear?' cur':''}" data-jump="${y}">${y}</button>`).join('')}
+ $('sidenav').innerHTML=h;
+ document.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>jump(b.dataset.jump));
+ document.querySelectorAll('[data-dec]').forEach(b=>b.onclick=()=>{openDec=+b.dataset.dec;buildNav();const t=years().filter(y=>+y>=openDec&&+y<openDec+10)[0];if(t)jump(t)});
+}
+function buildPop(){
+ $('pop').innerHTML=CATS.map(c=>{const n=c==='全部'?DATA.filter(x=>x.cat!=='群众'||x.tier==='S').length:DATA.filter(x=>x.cat===c).length;return `<button data-cat="${c}" class="${c===cat?'on':''}"><span>${c}</span><span class="n">${n}</span></button>`}).join('')
+ +`<button class="sort" id="sortBtn"><span>${desc?'倒序 ↓':'正序 ↑'}</span><span class="n">切换</span></button>`;
+ document.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{cat=b.dataset.cat;$('pop').classList.remove('open');render()});
+ $('sortBtn').onclick=()=>{desc=!desc;render();buildPop()};
+}
+$('filterBtn').onclick=e=>{e.stopPropagation();buildPop();$('pop').classList.toggle('open')};
+document.addEventListener('click',e=>{if(!$('pop').contains(e.target))$('pop').classList.remove('open')});
+$('aboutBtn').onclick=()=>$('aboutMask').classList.add('open');
+$('aboutX').onclick=()=>$('aboutMask').classList.remove('open');
+$('aboutMask').onclick=e=>{if(e.target.id==='aboutMask')$('aboutMask').classList.remove('open')};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('aboutMask').classList.remove('open')});
+$('topBtn').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+$('searchBtn').onclick=()=>{const m=$('msearch');m.classList.toggle('open');if(m.classList.contains('open'))$('q2').focus()};
+for(const id of ['q','q2'])$(id).addEventListener('input',e=>{q=e.target.value.trim();render()});
+/* mobile dial: semicircle clock, drag to pick year, fade 1.2s after idle */
+let dialTimer=null,dragYear=null;
+function buildDial(){
+ const ys=years();if(!ys.length)return;
+ const all=[];for(let y=2026;y>=1800;y--)all.push(String(y));
+ const cx=122,cy=170,R=108;let s=`<path d="M ${cx-R*Math.cos(-1.22)} ${cy+R*Math.sin(-1.22)} A ${R} ${R} 0 0 1 ${cx-R*Math.cos(1.22)} ${cy+R*Math.sin(1.22)}" fill="rgba(20,20,24,.82)" stroke="rgba(197,168,128,.45)"/>`;
+ all.forEach((y,i)=>{const a=-1.22+2.44*i/(all.length-1),dec=+y%10===0,cur=(dragYear||curYear)===y,has=ys.includes(y);
+  const x1=cx-(R-2)*Math.cos(a),y1=cy+(R-2)*Math.sin(a),x2=cx-(R-(dec?16:9))*Math.cos(a),y2=cy+(R-(dec?16:9))*Math.sin(a);
+  s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${cur?'#E8C98F':'rgba(197,168,128,'+(dec?.85:.4)+')'}" stroke-width="${dec?2:1}"/>`;
+  if(dec||cur||i===0){const tx=cx-(R-34)*Math.cos(a),ty=cy+(R-34)*Math.sin(a);s+=`<text x="${tx>78?90:tx}" y="${ty+4}" text-anchor="${tx>78?'end':'middle'}" font-size="${cur?15:12}" fill="${cur?'#E8C98F':(has?'#C5A880':'#6d6a61')}" font-family="Georgia,serif">${y}</text>`}
+  if(cur)s+=`<circle cx="${x2}" cy="${y2}" r="3.5" fill="#E8C98F"/>`});
+ $('dial').innerHTML=s;
+}
+function showDial(){if(innerWidth>820)return;$('dial').classList.add('show');clearTimeout(dialTimer);dialTimer=setTimeout(()=>$('dial').classList.remove('show'),1200)}
+function dialPick(e){
+ const r=$('dial').getBoundingClientRect(),cy=r.top+r.height/2;
+ let a=Math.atan2(e.clientY-cy,-(e.clientX-(r.left+122/92*r.width)));a=Math.max(-1.22,Math.min(1.22,a));
+ const i=Math.round((a+1.22)/2.44*226);dragYear=String(2026-i);buildDial();showDial();
+}
+$('dial').addEventListener('pointerdown',e=>{$('dial').setPointerCapture(e.pointerId);dialPick(e)});
+$('dial').addEventListener('pointermove',e=>{if(e.buttons)dialPick(e)});
+$('dial').addEventListener('pointerup',()=>{if(dragYear){jump(dragYear);curYear=dragYear}dragYear=null;buildDial();showDial()});
+let lastY=scrollY;
+addEventListener('scroll',()=>{const y=scrollY;$('hdr').classList.toggle('hide',innerWidth<=820&&y>140&&y>lastY);lastY=y;showDial();spy()},{passive:true});
+function spy(){
+ let cur=null;document.querySelectorAll('.yearhead').forEach(el=>{if(el.getBoundingClientRect().top<160)cur=el.id.slice(2)});
+ if(cur&&cur!==curYear){curYear=cur;buildNav();buildDial()}
+}
+const SH=['1800_1899','1900_1949','1950_1990','1991_present'];
+Promise.all([...SH.map(s=>'data/briefing_'+s+'.json'),...SH.map(s=>'data/civic_'+s+'.json')].map(u=>fetch(u).then(r=>r.ok?r.json():[]).catch(()=>[]))).then(parts=>{
+ const b=parts.slice(0,4).flat(),c=parts.slice(4).flat();
+ DATA=[...b.map(x=>({date:x.date,cat:x.domain,sub:'',region:'',tier:x.tier||'A',geo:x.geo||'',event:x.event,followup:x.followup})),
+       ...c.map(x=>({date:x.date,cat:'群众',sub:x.cause,region:x.region,tier:x.tier||'A',geo:x.geo||'',event:x.event,followup:x.followup}))];
+ render();
+}).catch(()=>{$('main').innerHTML='<div class="empty">数据载入失败，请刷新。</div>'});
+</script></body></html>
