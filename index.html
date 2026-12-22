@@ -181,7 +181,7 @@ function buildArc(){
  for(const c of cand){const x=map((c.y-focusYear)*dir);if(x<16||x>W-16)continue;
   if(kept.some(k=>Math.abs(k.x-x)<42))continue;kept.push({y:c.y,x})}
  for(const k of kept){const cur=k.y===fy;
-  s+=`<text x="${k.x.toFixed(1)}" y="${(arcY(k.x)+15).toFixed(1)}" text-anchor="middle" font-size="10" fill="${cur?'#E8C98F':'rgba(197,168,128,.75)'}" font-family="Georgia,serif">${k.y}</text>`}
+  s+=`<text x="${k.x.toFixed(1)}" y="${Math.min(arcY(k.x)+15,50).toFixed(1)}" text-anchor="middle" font-size="10" fill="${cur?'#E8C98F':'rgba(197,168,128,.75)'}" font-family="Georgia,serif">${k.y}</text>`}
  const svg=$('arc');svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=s;
 }
 function arcJump(y){const el=$('y-'+y);if(el)window.scrollTo({top:el.offsetTop-64,behavior:'auto'})}
