@@ -63,15 +63,21 @@ footer svg{opacity:.55;vertical-align:-4px;margin-right:8px}
 .aboutbox p{margin:0;font-size:14px;line-height:1.9;color:var(--muted)}
 .aboutbox .x{position:absolute;top:6px;right:10px;background:none;border:none;color:var(--muted);font-size:16px;cursor:pointer;min-height:0;padding:4px}
 .aboutbox .x:hover{color:var(--gold)}
-#dial{display:none}
+#arcbar{display:none}
 @media(max-width:820px){
  nav.side{display:none}main{padding-left:0}.yearhead{font-size:44px;margin-top:24px;scroll-margin-top:64px}
  .hbar{padding:8px 14px;gap:10px}.layout{padding:0 14px 60px}
  .brand{font-size:22px}.brand small{display:none}.badge svg{width:30px;height:30px}
  .vdiv,.search,.about{display:none}
  .hicons{display:flex;gap:2px;margin-left:auto}
- #dial{display:block;position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:40;width:92px;height:340px;opacity:0;pointer-events:none;transition:opacity .45s;touch-action:none}
- #dial.show{opacity:1;pointer-events:auto}
+ .layout{padding-bottom:68px}
+ footer{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+ .fu{padding-left:10px;border-left:1px solid rgba(197,168,128,.22)}
+ #arcbar{display:block;position:fixed;left:0;right:0;bottom:0;height:calc(52px + env(safe-area-inset-bottom));z-index:30;background:linear-gradient(to top,rgba(14,13,12,.96) 55%,rgba(14,13,12,0));touch-action:none;opacity:1;transition:opacity .6s}
+ #arcbar.dim{opacity:.55}
+ #arc{display:block;width:100%;height:52px}
+ #arcYear{position:absolute;left:50%;bottom:calc(56px + env(safe-area-inset-bottom));transform:translateX(-50%);font-family:var(--serif);font-size:17px;letter-spacing:.08em;color:#E8C98F;opacity:0;transition:opacity .25s;pointer-events:none;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+ #arcYear.show{opacity:1}
 }
 @media(min-width:821px){.hicons{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -92,7 +98,7 @@ footer svg{opacity:.55;vertical-align:-4px;margin-right:8px}
 <div class="layout"><nav class="side" id="sidenav" aria-label="年份导航"></nav><main id="main"><div class="empty">载入中…</div></main></div>
 <footer><svg width="16" height="16" viewBox="0 0 48 48" aria-hidden="true"><g fill="#C5A880"><rect x="11" y="16" width="7" height="22" rx="2.5"/><rect x="20.5" y="10" width="7" height="28" rx="2.5"/><rect x="30" y="22" width="7" height="16" rx="2.5"/></g></svg>1800 — 今<button id="topBtn">回到顶部 ↑</button></footer>
 <div class="mask" id="aboutMask"><div class="aboutbox"><button class="x" id="aboutX" aria-label="关闭">×</button><h2>简报 · 1800—至今</h2><p>一部极简现代文明编年史，记录自1800年以来全球范围的人类命运拐点。</p></div></div>
-<svg id="dial" viewBox="0 0 92 340" aria-label="年份表盘"></svg>
+<div id="arcbar" aria-label="年份导航"><svg id="arc" aria-hidden="true"></svg><div id="arcYear" aria-hidden="true"></div></div>
 <script>
 let DATA=[],cat='全部',q='',desc=true,curYear=null;
 const CATS=['全部','政治','经济','科技','社会','群众'];
@@ -110,7 +116,7 @@ function render(){
   if(y!==year){if(year)html+='</div>';year=y;const yc=r.filter(z=>z.date.slice(0,4)===y).length;html+=`<div class="yearhead" id="y-${y}">${y}<span class="yc">${yc} 条</span></div><div class="timeline">`}
   html+=`<article class="entry${x.tier==='S'?' tierS':''}"><div class="meta"><span class="date">${x.date}</span>${tag(x)?`<span class="tag">${esc(tag(x))}</span>`:``}</div><p class="ev">${esc(x.event)}</p>${x.followup&&x.followup!=='—'?`<p class="fu">${esc(x.followup)}</p>`:''}</article>`}
  if(year)html+='</div>';
- $('main').innerHTML=html;buildNav();buildDial();spy();
+ $('main').innerHTML=html;buildNav();syncArc(true);spy();
 }
 function jump(y){const el=$('y-'+y);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
 function years(){return [...new Set(rows().map(x=>x.date.slice(0,4)))].sort().reverse()}
@@ -140,33 +146,109 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')$('aboutMask').class
 $('topBtn').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
 $('searchBtn').onclick=()=>{const m=$('msearch');m.classList.toggle('open');if(m.classList.contains('open'))$('q2').focus()};
 for(const id of ['q','q2'])$(id).addEventListener('input',e=>{q=e.target.value.trim();render()});
-/* mobile dial: semicircle clock, drag to pick year, fade 1.2s after idle */
-let dialTimer=null,dragYear=null;
-function buildDial(){
- const ys=years();if(!ys.length)return;
- const all=[];for(let y=2026;y>=1800;y--)all.push(String(y));
- const cx=122,cy=170,R=108;let s=`<path d="M ${cx-R*Math.cos(-1.22)} ${cy+R*Math.sin(-1.22)} A ${R} ${R} 0 0 1 ${cx-R*Math.cos(1.22)} ${cy+R*Math.sin(1.22)}" fill="rgba(20,20,24,.82)" stroke="rgba(197,168,128,.45)"/>`;
- all.forEach((y,i)=>{const a=-1.22+2.44*i/(all.length-1),dec=+y%10===0,cur=(dragYear||curYear)===y,has=ys.includes(y);
-  const x1=cx-(R-2)*Math.cos(a),y1=cy+(R-2)*Math.sin(a),x2=cx-(R-(dec?16:9))*Math.cos(a),y2=cy+(R-(dec?16:9))*Math.sin(a);
-  s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${cur?'#E8C98F':'rgba(197,168,128,'+(dec?.85:.4)+')'}" stroke-width="${dec?2:1}"/>`;
-  if(dec||cur||i===0){const tx=cx-(R-34)*Math.cos(a),ty=cy+(R-34)*Math.sin(a);s+=`<text x="${tx>78?90:tx}" y="${ty+4}" text-anchor="${tx>78?'end':'middle'}" font-size="${cur?15:12}" fill="${cur?'#E8C98F':(has?'#C5A880':'#6d6a61')}" font-family="Georgia,serif">${y}</text>`}
-  if(cur)s+=`<circle cx="${x2}" cy="${y2}" r="3.5" fill="#E8C98F"/>`});
- $('dial').innerHTML=s;
+/* mobile arc: bottom shallow-arch year scrubber (<=820px), zero extra controls */
+let focusYear=null,arcDrag=null,arcInertia=null,arcDimTimer=null,arcYearTimer=null,lastHapticYear=null;
+function arcYears(){const seen=[],set=new Set();for(const x of rows()){const y=+x.date.slice(0,4);if(!set.has(y)){set.add(y);seen.push(y)}}return seen}
+function wakeArc(){const b=$('arcbar');b.classList.remove('dim');clearTimeout(arcDimTimer);arcDimTimer=setTimeout(()=>b.classList.add('dim'),1800)}
+function nearestDataYear(y,ys){let best=ys[0],bd=1e9;for(const v of ys){const d=Math.abs(v-y);if(d<bd){bd=d;best=v}}return best}
+function buildArc(){
+ if(innerWidth>820)return;
+ const ys=arcYears();if(!ys.length){$('arc').innerHTML='';return}
+ if(focusYear===null||focusYear<Math.min(...ys)||focusYear>Math.max(...ys))focusYear=ys[0];
+ const W=innerWidth,H=52,cx=W/2,half=Math.max(60,cx-14);
+ const A=half*2/Math.PI,B=A/14; /* arctan fisheye: ~14px/year at focus, asymptote at edges */
+ const dir=desc?-1:1;
+ const map=u=>cx+A*Math.atan(u/B);
+ const arcY=x=>43-9*(1-Math.pow((x-cx)/Math.max(cx,1),2));
+ const minY=Math.min(...ys),maxY=Math.max(...ys),has=new Set(ys);
+ let s=`<path d="M 0 43 Q ${cx} 25 ${W} 43" fill="none" stroke="rgba(197,168,128,.5)" stroke-width="1"/>`;
+ for(let y=minY;y<=maxY;y++){
+  const x=map((y-focusYear)*dir);if(x<-4||x>W+4)continue;
+  const dec=y%10===0,len=dec?9:5,base=arcY(x);
+  const fade=Math.max(.12,1-Math.abs(x-cx)/half*.75);
+  s+=`<line x1="${x.toFixed(1)}" y1="${base.toFixed(1)}" x2="${x.toFixed(1)}" y2="${(base-len).toFixed(1)}" stroke="rgba(197,168,128,${(dec?.9:.45)*fade})" stroke-width="${dec?1.4:1}"/>`;
+ }
+ /* center pointer */
+ s+=`<line x1="${cx}" y1="${arcY(cx)+3}" x2="${cx}" y2="${arcY(cx)-15}" stroke="#E8C98F" stroke-width="1.6"/>`;
+ /* labels with 42px collision culling; focus + boundaries first */
+ const fy=nearestDataYear(focusYear,ys);
+ const cand=[];
+ cand.push({y:fy,pri:0});
+ cand.push({y:ys[0],pri:1});cand.push({y:ys[ys.length-1],pri:1});
+ for(let y=Math.ceil(minY/10)*10;y<=maxY;y+=10)cand.push({y,pri:2+Math.abs(y-focusYear)/100});
+ cand.sort((a,b)=>a.pri-b.pri);
+ const kept=[];
+ for(const c of cand){const x=map((c.y-focusYear)*dir);if(x<16||x>W-16)continue;
+  if(kept.some(k=>Math.abs(k.x-x)<42))continue;kept.push({y:c.y,x})}
+ for(const k of kept){const cur=k.y===fy;
+  s+=`<text x="${k.x.toFixed(1)}" y="${(arcY(k.x)+15).toFixed(1)}" text-anchor="middle" font-size="10" fill="${cur?'#E8C98F':'rgba(197,168,128,.75)'}" font-family="Georgia,serif">${k.y}</text>`}
+ const svg=$('arc');svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=s;
 }
-function showDial(){if(innerWidth>820)return;$('dial').classList.add('show');clearTimeout(dialTimer);dialTimer=setTimeout(()=>$('dial').classList.remove('show'),1200)}
-function dialPick(e){
- const r=$('dial').getBoundingClientRect(),cy=r.top+r.height/2;
- let a=Math.atan2(e.clientY-cy,-(e.clientX-(r.left+122/92*r.width)));a=Math.max(-1.22,Math.min(1.22,a));
- const i=Math.round((a+1.22)/2.44*226);dragYear=String(2026-i);buildDial();showDial();
+function arcJump(y){const el=$('y-'+y);if(el)window.scrollTo({top:el.offsetTop-64,behavior:'auto'})}
+function setFocus(y,ys,jumpIt){
+ focusYear=Math.max(Math.min(...ys),Math.min(Math.max(...ys),y));
+ const ny=nearestDataYear(focusYear,ys);
+ if(jumpIt&&String(ny)!==curYear){curYear=String(ny);arcJump(ny);buildNav()}
+ if(lastHapticYear!==null&&Math.round(focusYear)!==lastHapticYear&&arcDrag&&arcDrag.speed<0.45){try{navigator.vibrate&&navigator.vibrate(4)}catch(e){}}
+ lastHapticYear=Math.round(focusYear);
+ buildArc();
+ const lab=$('arcYear');lab.textContent=ny;lab.classList.add('show');
+ clearTimeout(arcYearTimer);arcYearTimer=setTimeout(()=>lab.classList.remove('show'),400);
 }
-$('dial').addEventListener('pointerdown',e=>{$('dial').setPointerCapture(e.pointerId);dialPick(e)});
-$('dial').addEventListener('pointermove',e=>{if(e.buttons)dialPick(e)});
-$('dial').addEventListener('pointerup',()=>{if(dragYear){jump(dragYear);curYear=dragYear}dragYear=null;buildDial();showDial()});
+function syncArc(reset){
+ if(innerWidth>820)return;
+ const ys=arcYears();if(!ys.length)return;
+ if(reset||focusYear===null)focusYear=(curYear&&ys.includes(+curYear))?+curYear:ys[0];
+ buildArc();wakeArc();
+}
+function arcSnap(ys){
+ const target=nearestDataYear(focusYear,ys),from=focusYear,t0=performance.now();
+ cancelAnimationFrame(arcInertia);
+ const step=t=>{const k=Math.min(1,(t-t0)/160),e=1-Math.pow(1-k,3);
+  focusYear=from+(target-from)*e;buildArc();
+  if(k<1)arcInertia=requestAnimationFrame(step);else{arcInertia=null;setFocus(target,ys,true)}};
+ arcInertia=requestAnimationFrame(step);
+}
+$('arcbar').addEventListener('pointerdown',e=>{
+ if(innerWidth>820)return;
+ if(e.clientX<14||e.clientX>innerWidth-14)return; /* keep edge-swipe-back gesture */
+ cancelAnimationFrame(arcInertia);arcInertia=null;
+ $('arcbar').setPointerCapture(e.pointerId);
+ arcDrag={x:e.clientX,t:performance.now(),speed:0,vy:0,lastFocus:focusYear};
+ wakeArc();
+});
+$('arcbar').addEventListener('pointermove',e=>{
+ if(!arcDrag)return;
+ const now=performance.now(),dt=Math.max(1,now-arcDrag.t),dx=e.clientX-arcDrag.x;
+ const speed=Math.abs(dx)/dt;arcDrag.speed=speed;
+ const gain=(1/16)*(1+Math.min(24,speed*speed*6)); /* slow: ~16px/year; fast: nonlinear boost */
+ const ys=arcYears(),dir=desc?-1:1;
+ const before=focusYear;
+ setFocus(focusYear+dir*gain*dx,ys,true);
+ arcDrag.vy=(focusYear-before)/dt*1000; /* years per second */
+ arcDrag.x=e.clientX;arcDrag.t=now;wakeArc();
+});
+function arcRelease(){
+ if(!arcDrag)return;
+ const vy=arcDrag.vy;arcDrag=null;const ys=arcYears();
+ if(Math.abs(vy)<6){arcSnap(ys);return}
+ let v=vy,last=performance.now();
+ const step=t=>{const dt=Math.min(50,t-last);last=t;
+  v*=Math.exp(-dt/220);
+  setFocus(focusYear+v*dt/1000,ys,true);
+  if(Math.abs(v)>4&&(focusYear>Math.min(...ys)&&focusYear<Math.max(...ys)))arcInertia=requestAnimationFrame(step);
+  else arcSnap(ys)};
+ arcInertia=requestAnimationFrame(step);
+}
+$('arcbar').addEventListener('pointerup',arcRelease);
+$('arcbar').addEventListener('pointercancel',arcRelease);
+addEventListener('resize',()=>buildArc());
 let lastY=scrollY;
-addEventListener('scroll',()=>{const y=scrollY;$('hdr').classList.toggle('hide',innerWidth<=820&&y>140&&y>lastY);lastY=y;showDial();spy()},{passive:true});
+let spyRaf=false;
+addEventListener('scroll',()=>{const y=scrollY;$('hdr').classList.toggle('hide',innerWidth<=820&&y>140&&y>lastY);lastY=y;wakeArc();if(!spyRaf){spyRaf=true;requestAnimationFrame(()=>{spyRaf=false;spy()})}},{passive:true});
 function spy(){
  let cur=null;document.querySelectorAll('.yearhead').forEach(el=>{if(el.getBoundingClientRect().top<160)cur=el.id.slice(2)});
- if(cur&&cur!==curYear){curYear=cur;buildNav();buildDial()}
+ if(cur&&cur!==curYear){curYear=cur;buildNav();if(!arcDrag&&!arcInertia&&innerWidth<=820){focusYear=+cur;buildArc()}}
 }
 const SH=['1800_1899','1900_1949','1950_1990','1991_present'];
 Promise.all([...SH.map(s=>'data/briefing_'+s+'.json'),...SH.map(s=>'data/civic_'+s+'.json')].map(u=>fetch(u).then(r=>r.ok?r.json():[]).catch(()=>[]))).then(parts=>{
