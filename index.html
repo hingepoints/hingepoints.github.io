@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
 <meta name="color-scheme" content="dark"/><title>简报</title>
-<meta name="description" content="一部极简现代文明编年史，记录自1800年以来全球范围的人类命运拐点。"/>
+<meta name="description" content="重大事件编年史，记录全球范围的人类命运拐点。"/>
 <link rel="icon" href="favicon.ico?v=20261223d" sizes="any"/>
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=20261223d"/>
 <link rel="icon" type="image/png" sizes="512x512" href="favicon-512.png?v=20261223d"/>
@@ -86,7 +86,7 @@ footer svg{opacity:.55;vertical-align:-4px;margin-right:8px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
 <header id="hdr"><div class="hbar">
-<div class="brand"><span class="badge" aria-hidden="true"><svg width="38" height="38" viewBox="0 0 48 48"><rect x="2" y="2" width="44" height="44" rx="10" fill="#0D0D0F"/><g fill="#C5A880"><rect x="11" y="16" width="7" height="22" rx="2.5"/><rect x="20.5" y="10" width="7" height="28" rx="2.5"/><rect x="30" y="22" width="7" height="16" rx="2.5"/></g><g fill="#0D0D0F"><rect x="11" y="21" width="7" height="1.6"/><rect x="20.5" y="15" width="7" height="1.6"/><rect x="30" y="27" width="7" height="1.6"/></g></svg></span><span>简报<small>1800—至今 重大事件编年史</small></span><span class="total" id="total"></span></div>
+<div class="brand"><span class="badge" aria-hidden="true"><svg width="38" height="38" viewBox="0 0 48 48"><rect x="2" y="2" width="44" height="44" rx="10" fill="#0D0D0F"/><g fill="#C5A880"><rect x="11" y="16" width="7" height="22" rx="2.5"/><rect x="20.5" y="10" width="7" height="28" rx="2.5"/><rect x="30" y="22" width="7" height="16" rx="2.5"/></g><g fill="#0D0D0F"><rect x="11" y="21" width="7" height="1.6"/><rect x="20.5" y="15" width="7" height="1.6"/><rect x="30" y="27" width="7" height="1.6"/></g></svg></span><span>简报<small>重大事件编年史</small></span><span class="total" id="total"></span></div>
 <div class="vdiv" aria-hidden="true"></div>
 <div class="search"><input id="q" type="search" placeholder="搜索事件、地区、后续…" aria-label="搜索"/></div>
 <div class="hicons">
@@ -99,8 +99,8 @@ footer svg{opacity:.55;vertical-align:-4px;margin-right:8px}
 <div class="pop" id="pop" role="menu" aria-label="分类"></div>
 </header>
 <div class="layout"><nav class="side" id="sidenav" aria-label="年份导航"></nav><main id="main"><div class="empty">载入中…</div></main></div>
-<footer><svg width="16" height="16" viewBox="0 0 48 48" aria-hidden="true"><g fill="#C5A880"><rect x="11" y="16" width="7" height="22" rx="2.5"/><rect x="20.5" y="10" width="7" height="28" rx="2.5"/><rect x="30" y="22" width="7" height="16" rx="2.5"/></g></svg>1800 — 今<button id="topBtn">回到顶部 ↑</button></footer>
-<div class="mask" id="aboutMask"><div class="aboutbox"><button class="x" id="aboutX" aria-label="关闭">×</button><h2>简报 · 1800—至今</h2><p>一部极简现代文明编年史，记录自1800年以来全球范围的人类命运拐点。</p></div></div>
+<footer><svg width="16" height="16" viewBox="0 0 48 48" aria-hidden="true"><g fill="#C5A880"><rect x="11" y="16" width="7" height="22" rx="2.5"/><rect x="20.5" y="10" width="7" height="28" rx="2.5"/><rect x="30" y="22" width="7" height="16" rx="2.5"/></g></svg>简报 · 重大事件编年史<button id="topBtn">回到顶部 ↑</button></footer>
+<div class="mask" id="aboutMask"><div class="aboutbox"><button class="x" id="aboutX" aria-label="关闭">×</button><h2>简报</h2><p>重大事件编年史，记录全球范围的人类命运拐点。</p></div></div>
 <div id="arcbar" aria-label="年份导航"><svg id="arc" aria-hidden="true"></svg><div id="arcYear" aria-hidden="true"></div></div>
 <script>
 let DATA=[],cat='全部',q='',desc=true,curYear=null;

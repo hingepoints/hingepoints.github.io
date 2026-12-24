@@ -1,8 +1,6 @@
-# HingePoints · 简报
+# 简报
 
-1800—至今现代文明重大事件编年史静态站点仓库。  
-Static publication repository for **HingePoints (简报)** — Modern Civilization Chronicle (1800–Present).
+简报静态编年史发布仓。
 
-- **Live Site:** https://hingepoints.github.io/
-- **Organization:** https://github.com/hingepoints
-- **Coverage:** 1800–Present · Cross-verified public historical records & mainstream sources
+- **在线访问**：https://hingepoints.github.io/
+- **所属组织**：https://github.com/hingepoints
